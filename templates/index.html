@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-g">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Breast Cancer Prediction</title>
+        <!-- Link to our stylesheet -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+
+        <!-- Main container for the form -->
+        <div class="container">
+            <h1>Breast Cancer Predictor</h1>
+            <p>Enter the 5 key parameters below to get a prediction.</p>
+
+            <!-- Prediction Form -->
+            <form action="{{ url_for('predict') }}" method="POST" class="predict-form">
+                <fieldset>
+                    <legend>Patient Data</legend>
+
+                    <!-- We use the feature names in the 'name' attribute -->
+                    
+                    <div class="form-group">
+                        <label for="concave_points_worst">Concave Points (Worst)</label>
+                        <input type="number" step="any" name="concave_points_worst" id="concave_points_worst" placeholder="e.g., 0.18" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="perimeter_worst">Perimeter (Worst)</label>
+                        <input type="number" step="any" name="perimeter_worst" id="perimeter_worst" placeholder="e.g., 125.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="radius_worst">Radius (Worst)</label>
+                        <input type="number" step="any" name="radius_worst" id="radius_worst" placeholder="e.g., 18.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concave_points_mean">Concave Points (Mean)</label>
+                        <input type="number" step="any" name="concave_points_mean" id="concave_points_mean" placeholder="e.g., 0.08" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="area_worst">Area (Worst)</label>
+                        <input type="number" step="any" name="area_worst" id="area_worst" placeholder="e.g., 1200.0" required>
+                    </div>
+
+                    <button type="submit" class="predict-button">Predict</button>
+
+                </fieldset>
+            </form>
+
+            <!-- Prediction Result Section -->
+            <!-- This section will be filled by Flask -->
+            {% if prediction_text %}
+                <div id="result" class="result-container">
+                    <h2 class="prediction-text
+                        {% if 'Malignant' in prediction_text %}
+                            result-malignant
+                        {% elif 'Benign' in prediction_text %}
+                            result-benign
+                        {% else %}
+                            result-error
+                        {% endif %}
+                    ">
+                        Prediction: {{ prediction_text }}
+                    </h2>
+                    <p class="probability-text">{{ probability_text }}</p>
+                </div>
+            {% endif %}
+
+        </div> <!-- /container -->
+
+    </body>
+    </html>

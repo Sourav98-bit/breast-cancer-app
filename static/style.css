@@ -1,0 +1,150 @@
+/* Import a nice, clean font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    /* --- Base Styles --- */
+    body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        
+        /* --- Attractive Background --- */
+        /* This is a royalty-free image from Unsplash */
+        background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3a8a09?q=80&w=1974&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* Makes the background stay in place on scroll */
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 2rem 0; /* Add padding for smaller screens */
+        box-sizing: border-box;
+    }
+
+    /* --- Main Content Container --- */
+    .container {
+        max-width: 600px;
+        width: 90%;
+        margin: 2rem auto;
+        padding: 2.5rem;
+        
+        /* Semi-transparent white background */
+        background-color: rgba(255, 255, 255, 0.95);
+        
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        text-align: center;
+        color: #555;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    /* --- Form Styling --- */
+    .predict-form fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .predict-form legend {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 1.5rem;
+        width: 100%;
+        text-align: center;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-group input[type="number"] {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box; /* Important for padding to work well */
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-group input[type="number"]:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    }
+
+    /* --- Button Styling --- */
+    .predict-button {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .predict-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    /* --- Result Styling --- */
+    .result-container {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .prediction-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .probability-text {
+        font-size: 1.1rem;
+        color: #333;
+        margin: 0.5rem 0 0 0;
+        text-align: center;
+    }
+
+    /* Result-specific colors */
+    .result-malignant {
+        color: #d9534f; /* Red */
+    }
+
+    .result-benign {
+        color: #5cb85c; /* Green */
+    }
+
+    .result-error {
+        color: #f0ad4e; /* Orange */
+    }
